@@ -1,7 +1,7 @@
 /* Service worker: network-first for the app files (so edits show up), cached fallback when offline.
    Videos and other large media are not cached (they would exceed browser quotas and break seeking). */
-var CACHE = 'lecture-hub-v7';
-var SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'calc.js', 'ui.js', 'views.js', 'practice.js', 'premium.js', 'files.js', 'register.js', 'access-codes.js', 'tools-ui.js', 'admin.js', 'app.js', 'media/copd_captions.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+var CACHE = 'lecture-hub-v8';
+var SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'calc.js', 'ui.js', 'views.js', 'practice.js', 'premium.js', 'files.js', 'register.js', 'access-codes.js', 'tools-ui.js', 'admin.js', 'app.js', 'media/host.jpg', 'media/cpa-logo.png', 'media/copd_captions.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
