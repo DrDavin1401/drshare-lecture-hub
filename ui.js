@@ -20,6 +20,8 @@
   if (App.db.premium && App.db.premium.methods === undefined) App.db.premium.methods = window.SEED.premium.methods;
   if (App.db.premium && !App.db.premium.qr && window.SEED.premium.qr) App.db.premium.qr = window.SEED.premium.qr;   // the host's payment QR ships with the app until they upload another
   App.saveDb = function () { if (!LS.set('dls_db', App.db)) App.toast('Storage is full. Export your data from Admin → Data.', 'bad'); };
+  // old default wording that was never edited moves to the new default wording (anything the host typed is left alone)
+  (function () { var s = App.db.settings, old = { tagline: 'Learn Pulmonology. Practise Smarter.', bookName: 'Pulmonology Lecture Book' }, now = window.SEED.settings, changed = false; Object.keys(old).forEach(function (k) { if (s[k] === old[k] && now[k] && now[k] !== old[k]) { s[k] = now[k]; changed = true; } }); if (changed) App.saveDb(); })();
   // When the app ships new sample content, add the new items (never overwrite or delete the host's own edits).
   if ((App.db.version || 1) < (window.SEED.version || 1)) {
     ['series', 'lectures', 'questions', 'cards', 'cases', 'resources', 'live', 'faq', 'aitools', 'prompts', 'quizzes', 'plans'].forEach(function (k) {

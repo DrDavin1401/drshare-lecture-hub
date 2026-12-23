@@ -24,7 +24,7 @@
   };
 
   /* the name of the book / course / topic shown under the app name (Admin > Settings). Empty = hidden. */
-  App.bookName = function () { var v = App.db.settings.bookName; return (v === undefined ? 'Pulmonology Lecture Book' : String(v)).trim(); };
+  App.bookName = function () { var v = App.db.settings.bookName; return (v === undefined ? 'Medical Lecture Book' : String(v)).trim(); };
 
   App.buildShell = function () {
     var s = App.db.settings, u = App.user, app = document.getElementById('app');

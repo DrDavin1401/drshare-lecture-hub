@@ -1,7 +1,7 @@
 {
   "name": "Dr.Share Lecture Hub",
   "short_name": "Lecture Hub",
-  "description": "Pulmonology lectures, quizzes, cases and bedside tools. Host: Dr. KHOEURN Davin.",
+  "description": "Medical lectures, quizzes, cases and bedside tools. Host: Dr. KHOEURN Davin.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

@@ -236,13 +236,13 @@ window.SEED = {
   version: 5,
   settings: {
     appName: "Dr.Share Lecture Hub",
-    bookName: "Pulmonology Lecture Book",
-    tagline: "Learn Pulmonology. Practise Smarter.",
+    bookName: "Medical Lecture Book",
+    tagline: "Learn Medicine. Practise Smarter.",
     hostName: "Dr. KHOEURN Davin",
     hostRole: "Pulmonologist",
     channel: "Dr.Share",
     hospital: "[add hospital / clinic]",
-    bio: "Dr. KHOEURN Davin is a pulmonologist and medical educator who teaches COPD, asthma, ABG interpretation, spirometry and respiratory physiology to students, residents, GPs and nurses. [Add qualifications, training, hospital and interests in Admin → Settings.]",
+    bio: "Dr. KHOEURN Davin is a pulmonologist and medical educator who teaches COPD, asthma, ABG interpretation, spirometry, respiratory physiology and many other medical topics to students, residents, GPs and nurses. [Add qualifications, training, hospital and interests in Admin → Settings.]",
     facebook: "", telegram: "", youtube: "", email: "",
     certNote: "Certificate of completion — not CME-accredited"
   },

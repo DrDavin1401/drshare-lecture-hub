@@ -311,3 +311,13 @@ h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
 .logo-badge .logo-chip { box-shadow: none; }
 .hero-book { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 3px 13px 3px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); font-weight: 600; font-size: .98rem; color: #fff; }
 .hero-book svg { flex: none; }
+
+/* ---------- professional text colours ---------- */
+/* headings on light pages: deep brand blue (the navy of the logo); on the blue header and banner: white and soft white-blue, no yellow */
+:root { --heading: #0A2A5C; }
+[data-theme="dark"] { --heading: #E7EEF6; }
+.page h1, .page h2, .page h3, .card h1, .card h2, .card h3 { color: var(--heading); }
+.hero h1 { color: #fff; }
+.hero .eyebrow { color: #BFDBFE; letter-spacing: .1em; }
+.hero-host .nameplate strong { color: #fff; }
+.topbar .brand .names .book { color: #DCEBFF; }

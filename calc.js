@@ -274,7 +274,7 @@
   function buildAiPrompt(l, taskId, max, seriesTitle) {
     var task = AI_TASKS.filter(function (x) { return x.id === taskId; })[0] || AI_TASKS[0];
     var lvl = { student: 'student', resident: 'resident doctor', gp: 'GP or nurse' }[l.level] || 'student';
-    var head = 'You are a careful pulmonology tutor. Use ONLY the lecture notes below. If something is not in the notes, say so instead of guessing. End with a reminder to check the original guideline and local protocols.\n\n';
+    var head = 'You are a careful medical tutor. Use ONLY the lecture notes below. If something is not in the notes, say so instead of guessing. End with a reminder to check the original guideline and local protocols.\n\n';
     var title = 'Lecture: ' + (l.title_en || l.title || '') + (seriesTitle ? ' (' + seriesTitle + ')' : '') + '\nLevel: ' + lvl + '\n';
     var sum = l.summary ? 'Summary: ' + l.summary + '\n' : '';
     var pts = (l.keyPoints || []).slice(), refs = (l.refs || []).length ? 'References: ' + l.refs.join('; ') + '\n' : '';

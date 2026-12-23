@@ -295,7 +295,8 @@
   }
   function settings() {
     var S = [['appName', 'App name'], ['bookName', 'Book / topic name (shown under the app name; type any other name, empty hides it)'], ['tagline', 'Tagline'], ['hostName', 'Host name'], ['hostRole', 'Host title'], ['channel', 'Channel / sign-off'], ['hospital', 'Hospital / clinic'], ['bio', 'Biography', 'textarea'], ['photo', 'Host photo (≤1.5 MB)', 'image'], ['facebook', 'Facebook page link'], ['telegram', 'Telegram link'], ['youtube', 'YouTube link'], ['email', 'Contact email'], ['certNote', 'Certificate footer note']];
-    var work = App.clone(App.db.settings), ctr = S.map(function (s) { var f = { k: s[0], label: s[1], type: s[2] || 'text' }; return [s[0], control(f, work)]; });
+    var work = App.clone(App.db.settings); if (work.bookName === undefined) work.bookName = App.bookName();
+    var ctr = S.map(function (s) { var f = { k: s[0], label: s[1], type: s[2] || 'text' }; return [s[0], control(f, work)]; });
     var pw = h('input', { type: 'password', placeholder: 'New admin password (min 6)' });
     return h('div', null, h('h2', null, 'Settings'), h('form', { class: 'card form', onsubmit: function (e) {
       e.preventDefault(); ctr.forEach(function (c) { work[c[0]] = c[1].get(); }); App.db.settings = work; App.saveDb(); App.buildShell(); App.toast(t('saved'), 'ok');
