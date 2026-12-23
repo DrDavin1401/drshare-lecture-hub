@@ -8,7 +8,7 @@
   --font: "Roboto Condensed", "Kh Ang TaPenh", "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-head: "Lora", "Kh Ang TaPenh", "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", Georgia, "Times New Roman", serif;
   /* notebook paper */
-  --paper: #FBF8EC; --rule: #CFE0EE; --margin: #E9A0A0; --hole: rgba(11,31,58,.10);
+  --paper: #FFFFFF; --rule: #D3E3F3; --margin: #EFA3A3; --hole: rgba(11,31,58,.09);
 }
 @font-face { font-family: "Kh Ang TaPenh"; src: local("Kh Ang TaPenh"), url("fonts/KhAngTaPenh.ttf") format("truetype"); font-display: swap; }
 [data-theme="dark"] {
