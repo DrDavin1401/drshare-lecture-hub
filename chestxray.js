@@ -442,7 +442,7 @@
   /* ---------- words: [English, Khmer, French] ---------- */
   const TXT = {
     title: ['Chest X-ray 3D', 'X-ray ទ្រូង 3D', 'Radiographie du thorax 3D'],
-    sub: ['Turn the 3D chest and see the chest X-ray it would give from that side: from the front (PA), from the side, or at any angle. The pictures are simulations drawn by this app from a 3D chest model, not real patient X-rays.', 'បង្វិលទ្រូង 3D ហើយមើលរូបថតកាំរស្មី X ទ្រូងដែលវានឹងបង្ហាញពីជ្រុងនោះ៖ ពីមុខ (PA) ពីចំហៀង ឬមុំណាមួយ។ រូបភាពជាការក្លែងធ្វើដែលគូរដោយកម្មវិធីនេះ ពីម៉ូដែលទ្រូង 3D មិនមែនជារូបថត X-ray អ្នកជំងឺពិតទេ។', 'Tournez le thorax en 3D et voyez la radiographie qu\'il donnerait sous cet angle : de face (PA), de profil ou sous n\'importe quel angle. Les images sont des simulations dessinées par cette application à partir d\'un modèle de thorax en 3D, pas de vraies radiographies de patients.'],
+    sub: ['Turn the 3D chest and see the chest X-ray it would give from that side: from the front (PA), from the side, or at any angle. The 3D chest and the film are simulations drawn by this app. Most cases also have a real X-ray photo (free licence, with credit) on the Real X-ray tab.', 'បង្វិលទ្រូង 3D ហើយមើលរូបថតកាំរស្មី X ទ្រូងដែលវានឹងបង្ហាញពីជ្រុងនោះ៖ ពីមុខ (PA) ពីចំហៀង ឬមុំណាមួយ។ ទ្រូង 3D និងហ្វីលជាការក្លែងធ្វើដែលគូរដោយកម្មវិធីនេះ។ ករណីភាគច្រើនមានរូបថត X-ray ពិតផងដែរ (អាជ្ញាប័ណ្ណសេរី មានដាក់ឈ្មោះម្ចាស់) នៅផ្ទាំង «X-ray ពិត»។', 'Tournez le thorax en 3D et voyez la radiographie qu\'il donnerait sous cet angle : de face (PA), de profil ou sous n\'importe quel angle. Le thorax en 3D et le film sont des simulations dessinées par cette application. La plupart des cas ont aussi une vraie radiographie (licence libre, avec crédit) dans l\'onglet « Vraie radiographie ».'],
     draft: ['Simulation · draft for review', 'ការក្លែងធ្វើ · សេចក្តីព្រាង ត្រូវពិនិត្យ', 'Simulation · brouillon à relire'],
     case: ['Case', 'ករណី', 'Cas'], random: ['Random case', 'ករណីចៃដន្យ', 'Cas au hasard'],
     hint: ['Drag the chest to turn it. The dashed lines are the X-ray beam; the picture forms on the plate in front of you.', 'អូសទ្រូងដើម្បីបង្វិល។ បន្ទាត់ដាច់ៗគឺកាំរស្មី X ហើយរូបភាពកើតលើបន្ទះនៅពីមុខអ្នក។', 'Faites glisser le thorax pour le tourner. Les pointillés sont le faisceau de rayons X ; l\'image se forme sur la plaque devant vous.'],
@@ -460,7 +460,12 @@
     disclaimer: ['For learning only. A real chest X-ray is read by a doctor with the whole patient history.', 'សម្រាប់សិក្សាប៉ុណ្ណោះ។ រូបថត X-ray ទ្រូងពិតត្រូវបានអានដោយគ្រូពេទ្យ ជាមួយប្រវត្តិអ្នកជំងឺទាំងមូល។', 'Pour apprendre uniquement. Une vraie radiographie est lue par un médecin avec toute l\'histoire du patient.'],
     sim: ['SIMULATION', 'ការក្លែងធ្វើ', 'SIMULATION'],
     making: ['Making the X-ray…', 'កំពុងបង្កើតរូប X-ray…', 'Préparation de la radio…'],
-    realNote: ['No real X-ray is shown here. Real X-rays of patients need their consent and a free licence.', 'មិនមានរូប X-ray ពិតត្រូវបានបង្ហាញនៅទីនេះទេ។ រូប X-ray ពិតរបស់អ្នកជំងឺត្រូវការការយល់ព្រម និងអាជ្ញាប័ណ្ណសេរី។', 'Aucune vraie radiographie n\'est montrée ici. Les vraies radios de patients demandent leur consentement et une licence libre.'],
+    realNote: ['The Simulation tab is drawn by this app. The Real X-ray tab shows real patient films with a free licence, taken from Wikimedia Commons with the author credited.', 'ផ្ទាំង «ការក្លែងធ្វើ» ត្រូវបានគូរដោយកម្មវិធីនេះ។ ផ្ទាំង «X-ray ពិត» បង្ហាញហ្វីលអ្នកជំងឺពិតដែលមានអាជ្ញាប័ណ្ណសេរី យកពី Wikimedia Commons ហើយដាក់ឈ្មោះម្ចាស់។', 'L\'onglet Simulation est dessiné par cette application. L\'onglet Vraie radiographie montre de vrais films de patients sous licence libre, pris sur Wikimedia Commons avec l\'auteur cité.'],
+    simTab: ['Simulation', 'ការក្លែងធ្វើ', 'Simulation'], realTab: ['Real X-ray', 'X-ray ពិត', 'Vraie radiographie'],
+    realTag: ['Real patient film · Wikimedia Commons', 'ហ្វីលអ្នកជំងឺពិត · Wikimedia Commons', 'Film d\'un vrai patient · Wikimedia Commons'],
+    realDiff: ['This real example can differ from the simulation (side, lobe or size). Use it to learn the pattern.', 'ឧទាហរណ៍ពិតនេះអាចខុសពីការក្លែងធ្វើ (ខាង ផ្នែកសួត ឬទំហំ)។ ប្រើវាដើម្បីរៀនលំនាំ។', 'Cet exemple réel peut différer de la simulation (côté, lobe ou taille). Il sert à apprendre le motif.'],
+    noReal: ['No free-licence real X-ray found for this case yet: only the simulation is shown.', 'មិនទាន់រកឃើញរូប X-ray ពិតដែលមានអាជ្ញាប័ណ្ណសេរីសម្រាប់ករណីនេះទេ៖ បង្ហាញតែការក្លែងធ្វើ។', 'Pas encore de vraie radiographie sous licence libre pour ce cas : seule la simulation est montrée.'],
+    photoBy: ['Photo', 'រូបថត', 'Photo'], changes: ['Changes', 'ការកែប្រែ', 'Modifications'], licenceW: ['Licence', 'អាជ្ញាប័ណ្ណ', 'Licence'], realAlt: ['real chest X-ray', 'X-ray ទ្រូងពិត', 'vraie radiographie du thorax'],
     front: ['front', 'មុខ', 'avant'], back: ['back', 'ក្រោយ', 'arrière']
   };
   const x = k => L(TXT[k]);
@@ -738,7 +743,7 @@
   const GOOD = () => { try { sound.play('good'); } catch (e) { /* no sound */ } }, BAD = () => { try { sound.play('bad'); } catch (e) { /* no sound */ } };
 
   views.chestx = main => {
-    const state = { scen: 'normal', quiz: false, target: null, picked: null, right: 0, total: 0 };
+    const state = { scen: 'normal', quiz: false, target: null, picked: null, right: 0, total: 0, real: false, pi: 0 };
     const cam = { yaw: 0, pitch: 0.2, ty: null, tp: null };
     let auto = false, drag = null, alive = true, raf = 0, last3 = 0, job = null, drawnYaw = 99, drawnCase = '', viewKey = '', lastSlider = 0, redraw = true;
     const wrap = a => a - TAU * Math.round(a / TAU);
@@ -783,7 +788,7 @@
       }
       infoBox.append(h('p', { class: 'source' }, x('disclaimer')), h('p', { class: 'muted small' }, x('realNote')));
     }
-    function pick(k) { state.picked = k; state.total++; if (k === state.target) { state.right++; GOOD(); } else BAD(); buildInfo(); buildQuizBar(); }
+    function pick(k) { state.picked = k; state.total++; if (k === state.target) { state.right++; GOOD(); } else BAD(); buildInfo(); buildQuizBar(); buildPhoto(); }
     function newTarget() { let k; do { k = SC[Math.floor(Math.random() * SC.length)]; } while (k === state.target && SC.length > 1); state.target = k; state.scen = k; state.picked = null; redraw = true; turnTo(0); }
     function nextQuiz() { newTarget(); refreshAll(); }
     function toggleQuiz() {
@@ -796,13 +801,37 @@
       if (state.quiz) { nextQuiz(); return; }
       let k; do { k = SC[Math.floor(Math.random() * SC.length)]; } while (k === state.scen); chooseCase(k);
     }
-    function refreshAll() { buildCaseBar(); buildQuizBar(); buildInfo(); redraw = true; }
+    /* ---------- real X-ray photos (free licence) next to the simulation ---------- */
+    const PH = window.XRAY_PHOTOS || {};
+    const modeBar = h('div', { class: 'lus-bar' }), photoBox = h('figure', { class: 'xr-fig' });
+    photoBox.style.display = 'none';
+    function photosFor() { const k = state.quiz ? (state.picked ? state.target : null) : state.scen; return k && PH[k] ? PH[k] : []; }
+    function buildPhoto() {
+      const list = photosFor(), noQuiz = !(state.quiz && !state.picked);
+      if (!list.length) state.real = false;
+      if (state.pi >= list.length) state.pi = 0;
+      modeBar.textContent = ''; photoBox.textContent = '';
+      if (list.length) {
+        modeBar.append(h('button', { type: 'button', class: 'chip' + (state.real ? '' : ' on'), onclick: () => { state.real = false; state.pi = 0; redraw = true; buildPhoto(); } }, x('simTab')),
+          h('button', { type: 'button', class: 'chip' + (state.real ? ' on' : ''), onclick: () => { state.real = true; buildPhoto(); } }, x('realTab')));
+        if (state.real && list.length > 1) list.forEach((p, i) => modeBar.append(h('button', { type: 'button', class: 'chip' + (i === state.pi ? ' on' : ''), 'aria-label': L(p.t), onclick: () => { state.pi = i; buildPhoto(); } }, String(i + 1))));
+      } else if (noQuiz && !state.quiz) modeBar.append(h('span', { class: 'muted small' }, x('noReal')));
+      cs.style.display = state.real ? 'none' : ''; photoBox.style.display = state.real ? '' : 'none';
+      if (state.real) {
+        const p = list[state.pi];
+        viewLine.textContent = L(p.t);
+        photoBox.append(h('img', { class: 'xr-photo', src: 'media/xray/' + p.f, alt: L(p.t) + ' (' + x('realAlt') + ')', loading: 'lazy' }),
+          h('figcaption', { class: 'small' }, h('span', { class: 'tag ok' }, x('realTag')), h('p', {}, L(p.n)), h('p', { class: 'muted' }, x('realDiff')),
+            h('p', { class: 'source' }, x('photoBy') + ': ' + p.a + ' · ' + x('licenceW') + ': ', h('a', { href: p.lu, target: '_blank', rel: 'noopener' }, p.lic), ' · ', h('a', { href: p.p, target: '_blank', rel: 'noopener' }, 'Wikimedia Commons'), ' · ' + x('changes') + ': ' + L(p.c))));
+      }
+    }
+    function refreshAll() { buildCaseBar(); buildQuizBar(); buildInfo(); buildPhoto(); redraw = true; }
 
     main.append(
       h('header', { class: 'page-head' }, h('h1', {}, x('title')), h('p', {}, x('sub')), h('p', { class: 'lus-credit', 'data-notr': true }, LABEL.app + ' · ' + LABEL.name + ', ' + LABEL.role + ' · ' + LABEL.what), h('span', { class: 'tag draft' }, x('draft'))),
       h('div', { class: 'lus-split' },
         h('section', { class: 'card' }, caseBar, c3, h('p', { class: 'muted small' }, x('hint')), viewBar, h('div', { class: 'row', style: 'align-items:center;gap:8px' }, h('b', { class: 'small' }, x('angle')), angleVal), slider),
-        h('section', { class: 'card' }, viewLine, cs, quizBar, infoBox)));
+        h('section', { class: 'card' }, modeBar, viewLine, cs, photoBox, quizBar, infoBox)));
 
     /* ---------- the X-ray picture on the page ---------- */
     function viewNameKey(yaw) {
@@ -841,7 +870,7 @@
       decorate(yaw);
       drawnYaw = yaw; drawnCase = state.scen; redraw = false;
       const vk = viewNameKey(yaw);
-      viewLine.textContent = L(TXT[vk]) + (vk === 'nOb' ? ' · ' + Math.round(yaw * 180 / Math.PI) + '°' : '');
+      if (!state.real) viewLine.textContent = L(TXT[vk]) + (vk === 'nOb' ? ' · ' + Math.round(yaw * 180 / Math.PI) + '°' : '');
     }
     function work(ms) {
       const k = state.scen;

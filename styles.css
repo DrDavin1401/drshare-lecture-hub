@@ -296,3 +296,8 @@ h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
 .xr-page .tag.draft { border-color: var(--warn); color: var(--warn); }
 .xr-page .source { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 14px; }
 @media (max-width: 860px) { .xr-page .lus-split { grid-template-columns: minmax(0, 1fr); } }
+.xr-page .xr-fig { margin: 6px 0; }
+.xr-page .xr-photo { display: block; width: 100%; max-height: 560px; object-fit: contain; border-radius: 10px; background: #000; border: 1px solid var(--line); }
+.xr-page .xr-fig figcaption { margin-top: 8px; } .xr-page .xr-fig figcaption p { margin: 6px 0; }
+.xr-page .tag.ok { border-color: var(--good); color: var(--good); }
+.xr-page a { color: var(--primary); }

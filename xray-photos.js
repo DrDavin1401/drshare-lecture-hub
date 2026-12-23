@@ -1,0 +1,47 @@
+/* Real chest X-ray photos for the Chest X-ray 3D tool (free licences, from Wikimedia Commons; files in media/xray/).
+   Each entry: f = file, t = title [en, km, fr], n = what to look at [en, km, fr], a = author, lic = licence, lu = licence link, p = Commons page, c = what was changed.
+   The Khmer and French wording is a draft for review. */
+window.XRAY_PHOTOS = (function () {
+  var CC0 = ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'], S25 = ['CC BY-SA 2.5', 'https://creativecommons.org/licenses/by-sa/2.5/'], S30 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'];
+  var CM = 'https://commons.wikimedia.org/wiki/File:';
+  var RS = ['resized for the web', 'បានបន្ថយទំហំសម្រាប់គេហទំព័រ', 'redimensionnée pour le web'];
+  var RC = ['resized and cropped', 'បានបន្ថយទំហំ និងកាត់', 'redimensionnée et recadrée'];
+  var HG = 'James Heilman, MD', MH = 'Mikael Häggström, M.D.';
+  function P(f, t, n, a, lic, page, c) { return { f: f, t: t, n: n, a: a, lic: lic[0], lu: lic[1], p: CM + page, c: c || RS }; }
+  return {
+    normal: [
+      P('normal-pa.jpg', ['Normal chest, PA view (from the front)', 'ទ្រូងធម្មតា ទិដ្ឋភាពពីមុខ (PA)', 'Thorax normal, face (PA)'],
+        ['A normal front view of a young woman. Both lungs are dark and clear, the heart is less than half the width of the chest, and both domes of the diaphragm are sharp. The letters Dx and Sin on the film mean right and left.', 'ទិដ្ឋភាពពីមុខធម្មតារបស់ស្ត្រីវ័យក្មេង។ សួតទាំងពីរងងឹត (មានខ្យល់) និងច្បាស់ បេះដូងតូចជាងពាក់កណ្ដាលទទឹងទ្រូង ហើយដំបូលស្បៀតទាំងពីរមុតស្រួច។ អក្សរ Dx និង Sin នៅលើហ្វីលមានន័យថា ស្តាំ និងឆ្វេង។', 'Vue de face normale d\'une jeune femme. Les deux poumons sont sombres et clairs, le cœur fait moins de la moitié de la largeur du thorax et les deux coupoles du diaphragme sont nettes. Dx et Sin sur le film veulent dire droite et gauche.'], MH, CC0, 'Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg'),
+      P('normal-lat.jpg', ['Normal chest, side view', 'ទ្រូងធម្មតា ទិដ្ឋភាពចំហៀង', 'Thorax normal, profil'],
+        ['The same patient from the side (lateral view). It shows the space in front of the heart and behind the breastbone, the spine, and the back part of the diaphragm that the front view hides.', 'អ្នកជំងឺដដែលមើលពីចំហៀង។ វាបង្ហាញចន្លោះនៅមុខបេះដូង និងក្រោយឆ្អឹងទ្រូង ឆ្អឹងខ្នង និងផ្នែកក្រោយនៃស្បៀត ដែលទិដ្ឋភាពពីមុខបាំងមើលមិនឃើញ។', 'La même patiente de profil. On voit l\'espace devant le cœur et derrière le sternum, la colonne et la partie postérieure du diaphragme que la vue de face cache.'], MH, CC0, 'Normal_lateral_chest_radiograph_(X-ray).jpg')
+    ],
+    pneumonia: [
+      P('pneumonia-rml.jpg', ['Pneumonia, right middle lobe', 'រលាកសួត ផ្នែកកណ្ដាលសួតស្តាំ', 'Pneumonie du lobe moyen droit'],
+        ['A 67-year-old man with lobar pneumonia. The red arrow marks a white patch (consolidation) in the right lower chest next to the heart, and the edge of the heart on that side looks blurred. Compare it with the dark, clear left lung.', 'បុរសអាយុ ៦៧ ឆ្នាំ រលាកសួតទាំងផ្នែក។ ព្រួញក្រហមបង្ហាញកន្លែងស (consolidation) នៅទ្រូងខាងស្តាំក្រោមជិតបេះដូង ហើយគែមបេះដូងខាងនោះព្រិល។ ប្រៀបធៀបជាមួយសួតឆ្វេងដែលងងឹតនិងច្បាស់។', 'Homme de 67 ans avec une pneumonie lobaire. La flèche rouge montre une plage blanche (condensation) en bas à droite, contre le cœur, dont le bord est flou de ce côté. Comparez avec le poumon gauche sombre et clair.'], MH, CC0, 'X-ray_of_lobar_pneumonia.jpg'),
+      P('pneumonia-flu.jpg', ['Pneumonia, patchy shadows (flu, then H. influenzae)', 'រលាកសួតជាចំណុចៗ (ផ្តាសាយ បន្ទាប់មក H. influenzae)', 'Pneumonie en plages (grippe puis H. influenzae)'],
+        ['An 88-year-old man about one week after fever, tiredness and a mild cough (flu followed by an H. influenzae infection, according to the Commons description). The arrow marks patchy white shadows in the right upper zone. Pneumonia is not always one solid white block.', 'បុរសអាយុ ៨៨ ឆ្នាំ ប្រហែលមួយសប្តាហ៍បន្ទាប់ពីគ្រុនក្តៅ ហត់នឿយ និងក្អកស្រាល (ផ្តាសាយ បន្ទាប់មកឆ្លង H. influenzae តាមការពិពណ៌នារបស់ Commons)។ ព្រួញបង្ហាញស្រមោលសជាចំណុចៗនៅផ្នែកលើខាងស្តាំ។ រលាកសួតមិនមែនជាដុំសរឹងតែមួយជានិច្ចទេ។', 'Homme de 88 ans environ une semaine après fièvre, fatigue et toux légère (grippe puis infection à H. influenzae selon la description de Commons). La flèche montre des ombres blanches en plages au sommet droit. Une pneumonie n\'est pas toujours un bloc blanc unique.'], MH, CC0, 'Chest_radiograph_in_influensa_and_H_influenzae,_posteroanterior,_annotated.jpg')
+    ],
+    effusion: [
+      P('effusion-left.jpg', ['Pleural effusion, massive, left', 'ទឹកក្នុងស្រោមសួត ច្រើនខ្លាំង ខាងឆ្វេង', 'Épanchement pleural massif, gauche'],
+        ['A massive left pleural effusion in a patient with lung cancer. The whole left side of the chest is white, and the right lung is dark. In a very large effusion the heart can be pushed toward the other side.', 'ទឹកក្នុងស្រោមសួតខាងឆ្វេងច្រើនខ្លាំង ក្នុងអ្នកជំងឺមហារីកសួត។ ទ្រូងខាងឆ្វេងទាំងមូលជាពណ៌ស ហើយសួតស្តាំងងឹត។ ពេលទឹកច្រើនខ្លាំង បេះដូងអាចត្រូវច្រានទៅម្ខាងទៀត។', 'Épanchement pleural gauche massif chez un patient atteint d\'un cancer du poumon. Tout l\'hémithorax gauche est blanc et le poumon droit est sombre. Lorsque l\'épanchement est très grand, le cœur peut être repoussé de l\'autre côté.'], HG, S30, 'Massive_Effusion2008.jpg')
+    ],
+    pneumothorax: [
+      P('ptx-left.jpg', ['Pneumothorax, left', 'ខ្យល់ក្នុងស្រោមសួត ខាងឆ្វេង', 'Pneumothorax gauche'],
+        ['A large left pneumothorax: a well-demarcated dark air space with no lung markings between the collapsed lung and the chest wall (the patient\'s left is on the right of the picture). The film comes from an example case of tension pneumothorax.', 'ខ្យល់ក្នុងស្រោមសួតខាងឆ្វេងធំ៖ កន្លែងខ្យល់ងងឹតមានព្រំដែនច្បាស់ គ្មានសរសៃសួត រវាងសួតដែលរួមតូច និងជញ្ជាំងទ្រូង (ខាងឆ្វេងរបស់អ្នកជំងឺនៅខាងស្តាំនៃរូប)។ ហ្វីលនេះមកពីករណីគំរូនៃ tension pneumothorax។', 'Grand pneumothorax gauche : espace aérien sombre bien délimité, sans trame pulmonaire, entre le poumon rétracté et la paroi (la gauche du patient est à droite de l\'image). Le film vient d\'un cas d\'exemple de pneumothorax suffocant.'], 'User Clinical Cases (clinicalcases.org)', S25, 'Pneumothorax_CXR.jpg')
+    ],
+    mass: [
+      P('mass-left.jpg', ['Lung cancer, near the left hilum', 'មហារីកសួត ជិតគល់សួតឆ្វេង', 'Cancer du poumon, près du hile gauche'],
+        ['A lung cancer on a chest X-ray; the red arrow marks the abnormal area near the left hilum. It is much less obvious than a textbook round mass: small lesions are easy to miss, so look carefully at the hila and behind the heart.', 'មហារីកសួតនៅលើ X-ray ទ្រូង ព្រួញក្រហមបង្ហាញកន្លែងមិនប្រក្រតីជិតគល់សួតឆ្វេង។ វាមិនច្បាស់ដូចដុំមូលក្នុងសៀវភៅទេ ដុំតូចៗងាយខកខាន ដូច្នេះត្រូវមើលគល់សួត និងខាងក្រោយបេះដូងឲ្យយកចិត្តទុកដាក់។', 'Un cancer du poumon sur une radiographie ; la flèche rouge montre la zone anormale près du hile gauche. C\'est bien moins évident qu\'une masse ronde de manuel : les petites lésions passent facilement inaperçues, regardez bien les hiles et derrière le cœur.'], HG, S30, 'LungCACXR.PNG')
+    ],
+    copd: [
+      P('copd-bulla.jpg', ['COPD with a bulla', 'COPD មានប៊ុលឡា (bulla)', 'BPCO avec une bulle'],
+        ['A patient with severe COPD (alpha-1 antitrypsin deficiency). The circle marks a bulla in the right lower zone: an area with no lung markings and a very thin wall.', 'អ្នកជំងឺ COPD ធ្ងន់ (ខ្វះ alpha-1 antitrypsin)។ រង្វង់បង្ហាញប៊ុលឡានៅផ្នែកក្រោមខាងស្តាំ៖ កន្លែងគ្មានសរសៃសួត និងមានជញ្ជាំងស្តើងខ្លាំង។', 'Patient atteint de BPCO sévère (déficit en alpha-1 antitrypsine). Le cercle montre une bulle à la base droite : zone sans trame pulmonaire, à paroi très fine.'], HG, S30, 'BullaCXR.PNG'),
+      P('copd-lateral.jpg', ['Emphysema, side view', 'ស្វិតសួត (emphysema) ទិដ្ឋភាពចំហៀង', 'Emphysème, vue de profil'],
+        ['A side view of a person with emphysema. Note the barrel chest (the chest is deep from front to back), the flat diaphragm, and the large dark space behind the breastbone.', 'ទិដ្ឋភាពចំហៀងរបស់អ្នកមាន emphysema។ សង្កេតទ្រូងរាងធុង (ទ្រូងជ្រៅពីមុខទៅក្រោយ) ស្បៀតរាបស្មើ និងចន្លោះងងឹតធំនៅក្រោយឆ្អឹងទ្រូង។', 'Vue de profil d\'une personne emphysémateuse. Notez le thorax en tonneau (thorax profond d\'avant en arrière), le diaphragme aplati et le grand espace sombre derrière le sternum.'], HG, S30, 'Barrowchest.JPG', RC)
+    ],
+    collapse: [
+      P('collapse-right-lung.jpg', ['Collapse of the right lung', 'សួតស្តាំរួមតូច', 'Atélectasie du poumon droit'],
+        ['A digital film of a patient with atelectasis (collapse) of the right lung. The right side of the chest is white and smaller. The heart and windpipe are often pulled toward the collapsed side: check where the windpipe lies on this film. An effusion does the opposite and pushes them away.', 'ហ្វីលឌីជីថលរបស់អ្នកជំងឺដែលសួតស្តាំរួមតូច (atelectasis)។ ទ្រូងខាងស្តាំជាពណ៌ស និងតូចជាង។ បេះដូង និងបំពង់ខ្យល់ជារឿយៗត្រូវទាញទៅរកខាងដែលរួម៖ សូមមើលទីតាំងបំពង់ខ្យល់លើហ្វីលនេះ។ ទឹកក្នុងស្រោមសួតធ្វើផ្ទុយ គឺច្រានវាចេញ។', 'Film numérique d\'un patient avec atélectasie (collapsus) du poumon droit. L\'hémithorax droit est blanc et plus petit. Le cœur et la trachée sont souvent attirés du côté atélectasié : regardez où se trouve la trachée sur ce film. Un épanchement fait l\'inverse et les repousse.'], 'Pabloes (Spanish Wikipedia)', S30, 'Atelectasia1.jpg')
+    ]
+  };
+})();
