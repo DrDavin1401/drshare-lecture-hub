@@ -321,3 +321,26 @@ h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
 .hero .eyebrow { color: #BFDBFE; letter-spacing: .1em; }
 .hero-host .nameplate strong { color: #fff; }
 .topbar .brand .names .book { color: #DCEBFF; }
+
+/* ---------- lecture covers (auto-made, or the host's own picture) and the Home cover shelf ---------- */
+.thumb { container-type: inline-size; }
+.cov, .cov-art { position: absolute; inset: 0; } .cov-art svg { width: 100%; height: 100%; display: block; }
+.cov-wm { position: absolute; right: -3cqw; top: 50%; transform: translateY(-50%); width: 42cqw; height: 42cqw; color: rgba(255,255,255,.2); }
+.cov-wm svg { width: 100%; height: 100%; stroke-width: 1.1; }
+.cov-play { position: absolute; right: 9cqw; top: 50%; transform: translateY(-50%); width: 15cqw; height: 15cqw; border-radius: 50%; background: #fff; color: #0A2A5C; display: grid; place-items: center; box-shadow: 0 0 0 2cqw rgba(255,255,255,.22), 0 6px 18px rgba(0,0,0,.25); }
+.cov-play svg { width: 46%; height: 46%; margin-left: 6%; }
+.cov-text { position: absolute; left: 6cqw; top: 16%; bottom: 17%; width: 63%; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; }
+.cov-tag { align-self: flex-start; max-width: 100%; font-size: 3cqw; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32); padding: .5cqw 2.4cqw; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cov-title { font-family: var(--font-head); font-weight: 700; color: #fff; line-height: 1.18; text-shadow: 0 2px 10px rgba(0,0,0,.28); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.cov-title.l { font-size: 8.4cqw; } .cov-title.m { font-size: 7cqw; } .cov-title.s { font-size: 6cqw; } .cov-title.xs { font-size: 5cqw; }
+.cov-brand { position: absolute; left: 0; right: 0; bottom: 3.4cqw; text-align: center; font-weight: 800; font-size: 3.3cqw; letter-spacing: .04em; color: #fff; opacity: .92; pointer-events: none; } .cov-brand b { color: #5EEAD4; } .cov-brand i { color: #FB923C; font-style: normal; }
+.thumb-ic { position: relative; z-index: 2; } .cov-small { display: none; }
+.thumb.locked::after { content: ""; position: absolute; inset: 0; background: rgba(5,16,30,.5); z-index: 1; } .thumb.locked .lock-ic { z-index: 3; }
+@container (min-width: 231px) { .thumb.locked .lock-ic { position: absolute; right: 8cqw; top: 50%; transform: translateY(-50%); } }
+@container (max-width: 230px) { .cov-text, .cov-brand, .cov-wm, .cov-play { display: none; } .cov-small { display: block; } }
+.cover-holder { max-width: 380px; } .cover-prev .thumb { box-shadow: var(--shadow); }
+.shelf { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.shelf > .lec-card { flex: 0 0 min(340px, 84%); scroll-snap-align: start; }
+.shelf-btn { display: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--heading); align-items: center; justify-content: center; cursor: pointer; } .shelf-btn.prev svg { transform: scaleX(-1); } .shelf-btn:hover { background: var(--surface2); }
+@media (hover: hover) and (min-width: 800px) { .shelf-btn { display: inline-flex; } }
+.sec-head .row { gap: 8px; align-items: center; }

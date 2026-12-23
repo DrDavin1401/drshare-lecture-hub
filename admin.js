@@ -38,7 +38,7 @@
   var SCHEMAS = {
     lectures: {
       label: 'Lectures', title: function (x) { return App.loc(x) || x.id; }, sub: function (x) { var s = U.seriesOf(x.series); return (s ? App.loc(s) : '—') + ' · ' + x.type; },
-      blank: function () { return { id: App.uid('l'), series: App.db.series[0] ? App.db.series[0].id : '', status: 'draft', date: App.today(), title_en: '', title_km: '', summary: '', level: 'student', lang: 'EN', type: 'video', min: null, video: { kind: 'none', src: '' }, captions: null, chapters: [], keyPoints: [], slides: null, infographic: null, refs: [], quizTopic: null, related: [] }; },
+      blank: function () { return { id: App.uid('l'), series: App.db.series[0] ? App.db.series[0].id : '', status: 'draft', date: App.today(), title_en: '', title_km: '', summary: '', level: 'student', lang: 'EN', type: 'video', min: null, video: { kind: 'none', src: '' }, captions: null, chapters: [], keyPoints: [], slides: null, cover: null, infographic: null, refs: [], quizTopic: null, related: [] }; },
       fields: [
         { k: 'title_en', label: 'Title (English)', type: 'text' }, { k: 'title_km', label: 'Title (Khmer)', type: 'text' }, { k: 'title_fr', label: 'Title (French)', type: 'text' },
         { k: 'series', label: 'Series', type: 'select', opts: SERIES_OPTS }, { k: 'status', label: 'Status', type: 'select', opts: function () { return [['published', 'Published'], ['draft', 'Draft']]; } },
@@ -47,6 +47,7 @@
         { k: 'summary', label: 'Summary', type: 'textarea' }, PREM_FIELD,
         { k: '_vk', label: 'Video source', type: 'select', opts: function () { return [['none', 'None'], ['file', 'File in media/ folder'], ['youtube', 'YouTube link'], ['facebook', 'Facebook video link'], ['vimeo', 'Vimeo link'], ['url', 'Direct .mp4 link']]; }, get: function (i) { return (i.video || {}).kind || 'none'; }, set: function (i, v) { i.video = i.video || {}; i.video.kind = v; } },
         { k: '_vs', label: 'Video link, file path or upload', type: 'source', accept: 'video/*', hint: 'YouTube, Vimeo or Facebook link, a path like media/my_lecture.mp4, or upload a video file (kept on this device).', get: function (i) { return (i.video || {}).src || ''; }, set: function (i, v) { i.video = i.video || {}; i.video.src = v.trim(); } },
+        { k: 'cover', label: 'Cover picture (optional)', type: 'image', hint: 'Leave it empty and a cover is made for you from the title, topic and type (see the preview on top).' },
         { k: 'infographic', label: 'Infographic / image', type: 'image' }, { k: 'slides', label: 'Slides or PDF (path, link or upload)', type: 'source', accept: '.pdf,.ppt,.pptx,.key' },
         Object.assign(lines('keyPoints'), { label: 'Key points (one per line)' }),
         { k: 'chapters', label: 'Chapters (one per line: m:ss | label)', type: 'lines', get: function (i) { return (i.chapters || []).map(function (c) { return Math.floor(c.t / 60) + ':' + ('0' + (c.t % 60)).slice(-2) + ' | ' + c.label; }).join('\n'); }, set: function (i, v) { i.chapters = v.split('\n').map(function (x) { var m = x.match(/^\s*(\d+):(\d{1,2})\s*\|\s*(.+)$/); return m ? { t: (+m[1]) * 60 + (+m[2]), label: m[3].trim() } : null; }).filter(Boolean); } },
@@ -218,7 +219,18 @@
   }
   function editor(coll, item, isNew, done) {
     var S = SCHEMAS[coll], work = App.clone(item), ctrls = S.fields.map(function (f) { return [f, control(f, work)]; });
-    var m;
+    var m, prevBox = null;
+    if (coll === 'lectures') {                       // live preview of the cover while the lecture is typed
+      var holder = h('div', { class: 'cover-holder' });
+      prevBox = { el: h('div', { class: 'fld wide cover-prev' }, h('span', null, 'Cover preview'), holder, h('small', { class: 'muted' }, 'Made automatically from the title, topic and type. Add your own picture in “Cover picture” below if you prefer.')) };
+      var refreshCover = function () {
+        var d = App.clone(work); try { ctrls.forEach(function (c) { var f = c[0], v = c[1].get(); if (f.set) f.set(d, v); else d[f.k] = v; }); } catch (e) { /* half-typed value: keep the last preview */ }
+        if (!(d.title_en || '').trim()) d.title_en = 'Your lecture title';
+        holder.replaceChildren(U.thumb(d));
+      };
+      var later = function () { setTimeout(refreshCover, 350); setTimeout(refreshCover, 1400); };
+      setTimeout(function () { var f = document.querySelector('.cover-prev'); if (f && f.closest('form')) { f.closest('form').addEventListener('input', later); f.closest('form').addEventListener('change', later); } refreshCover(); }, 0);
+    }
     var form = h('form', { class: 'form', onsubmit: function (e) {
       e.preventDefault();
       try {
@@ -231,7 +243,7 @@
       if (idx >= 0) arr[idx] = work; else arr.push(work);
       if (S.after) S.after(work, qsNew);
       App.saveDb(); m.close(); App.toast(t('saved'), 'ok'); done();
-    } }, h('h2', null, (isNew ? t('add') : t('edit')) + ' — ' + S.label), h('div', { class: 'fields' }, ctrls.map(function (c) { return c[1].el; })),
+    } }, h('h2', null, (isNew ? t('add') : t('edit')) + ' — ' + S.label), h('div', { class: 'fields' }, (prevBox ? [prevBox.el] : []).concat(ctrls.map(function (c) { return c[1].el; }))),
       h('div', { class: 'row end' }, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, t('cancel')), h('button', { class: 'btn primary', type: 'submit' }, t('save'))));
     m = App.modal(form, { wide: true });
   }

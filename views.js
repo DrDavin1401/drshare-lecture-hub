@@ -15,21 +15,42 @@
   U.lecTopic = function (l) { var s = U.seriesOf(l.series); return (s && s.topic) || l.quizTopic || 'copd'; };
   U.prog = function (l) { return App.user.progress[l.id] || {}; };
   U.typeIcon = function (type) { return { video: 'play', infographic: 'image', slides: 'file', audio: 'mic' }[type] || 'book'; };
+  /* ---------- covers: every lecture gets a designed cover (topic colour, title, icon) unless a picture was added ---------- */
+  function seedOf(s) { var n = 7; s = String(s || ''); for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0; return n; }
+  function artSvg(sd) {
+    var p = sd % 4, g = '';
+    if (p === 0) { [46, 78, 112, 150].forEach(function (r) { g += '<circle cx="268" cy="38" r="' + r + '"/>'; }); }
+    else if (p === 1) { for (var i = 0; i < 10; i++) g += '<path d="M' + (i * 46 - 60) + ' 200L' + (i * 46 + 100) + ' -20" stroke-width="14" stroke-opacity=".07"/>'; }
+    else if (p === 2) { for (var x = 196; x < 316; x += 16) for (var y = 14; y < 170; y += 16) g += '<circle cx="' + x + '" cy="' + y + '" r="2.3" fill="#fff" fill-opacity=".2" stroke="none"/>'; }
+    else { [0, 22, 44].forEach(function (o, k) { g += '<path d="M0 ' + (96 + o) + 'C60 ' + (66 + o) + ' 100 ' + (126 + o) + ' 160 ' + (96 + o) + 'S260 ' + (66 + o) + ' 320 ' + (96 + o) + '" stroke-opacity="' + (0.16 - k * 0.04) + '"/>'; }); }
+    return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2">' + g + '</g></svg>';
+  }
+  U.coverArt = function (l, tp, locked) {
+    var title = (App.loc(l) || '').trim(), n = title.length, sz = n > 70 ? 'xs' : n > 46 ? 's' : n > 28 ? 'm' : 'l';
+    var art = h('div', { class: 'cov-art' }); art.innerHTML = artSvg(seedOf(l.id || l.title_en));
+    return h('div', { class: 'cov' }, art,
+      locked ? null : (l.type === 'video' ? h('div', { class: 'cov-play' }, icon('play', 22)) : h('div', { class: 'cov-wm' }, icon(App.TOPIC_ICON[tp] || 'lungs', 120))),
+      h('div', { class: 'cov-text' }, h('span', { class: 'cov-tag' }, App.topicName(tp)), h('div', { class: 'cov-title ' + sz }, title || '…')),
+      h('div', { class: 'cov-brand' }, 'Dr.', h('b', null, 'Share'), h('i', null, '.')));
+  };
   U.thumb = function (l) {
-    var tp = U.lecTopic(l), hue = App.TOPIC_HUE[tp] || 190;
-    var th = h('div', { class: 'thumb', style: { background: 'linear-gradient(135deg, hsl(' + hue + ' 55% 26%), hsl(' + (hue + 24) + ' 65% 15%))' } });
-    var prem = App.isPremium && App.isPremium(l), locked = prem && !App.hasAccess(l);
-    if (locked) th.appendChild(h('div', { class: 'thumb-ic' }, icon('lock', 40)));
-    else if (l.infographic) th.appendChild(h('img', { src: l.infographic, alt: '', loading: 'lazy' }));
-    else th.appendChild(h('div', { class: 'thumb-ic' }, icon(l.type === 'video' ? 'play' : (App.TOPIC_ICON[tp] || 'lungs'), 40)));
+    var tp = U.lecTopic(l), hue = App.TOPIC_HUE[tp] || 190, sd = seedOf(l.id || l.title_en);
+    var th = h('div', { class: 'thumb' });
+    var prem = App.isPremium && App.isPremium(l), locked = prem && !App.hasAccess(l), pic = l.cover || l.infographic;
+    if (!locked && pic) { th.style.background = 'linear-gradient(135deg, hsl(' + hue + ' 55% 26%), hsl(' + (hue + 24) + ' 65% 15%))'; th.appendChild(h('img', { src: pic, alt: '', loading: 'lazy' })); }
+    else {
+      th.classList.add('cover-auto'); if (locked) th.classList.add('locked');
+      th.style.background = 'radial-gradient(circle at 86% 12%, hsla(' + (hue + 12) + ',90%,66%,.38), transparent 58%), linear-gradient(' + (118 + sd % 5 * 11) + 'deg, hsl(' + hue + ' 70% 32%) 0%, hsl(' + (hue + 28) + ' 76% 20%) 62%, hsl(' + (hue + 46) + ' 70% 14%) 100%)';
+      th.appendChild(U.coverArt(l, tp, locked));
+      th.appendChild(locked ? h('div', { class: 'thumb-ic lock-ic' }, icon('lock', 40)) : h('div', { class: 'thumb-ic cov-small' }, icon(l.type === 'video' ? 'play' : (App.TOPIC_ICON[tp] || 'lungs'), 40)));
+    }
     if (prem) th.appendChild(h('span', { class: 'lock-flag' }, icon(locked ? 'lock' : 'check', 12), t('premium')));
     th.appendChild(h('span', { class: 'chip-type' }, icon(U.typeIcon(l.type), 14), t(l.type === 'video' ? 'video' : l.type === 'infographic' ? 'infographic' : l.type === 'slides' ? 'slides' : 'audio')));
     if (l.min) th.appendChild(h('span', { class: 'dur' }, (l.min % 1 ? l.min.toFixed(1) : l.min) + ' ' + t('minutes')));
     if (U.prog(l).done) th.appendChild(h('span', { class: 'done-tick', title: t('done') }, icon('check', 14)));
     if (l.status === 'draft') th.appendChild(h('span', { class: 'draft-flag' }, t('draft')));
     return th;
-  };
-  U.lectureCard = function (l) {
+  };  U.lectureCard = function (l) {
     return h('a', { class: 'lec-card', href: '#/lecture/' + l.id },
       U.thumb(l),
       h('div', { class: 'lec-body' },
@@ -145,9 +166,14 @@
     if (nextLive) root.appendChild(h('div', { class: 'card live-strip' }, icon('radio', 26, 'pulse-ic'), h('div', { class: 'grow' }, h('small', { class: 'muted' }, t('upcoming')), h('h3', null, nextLive.title), h('div', { class: 'muted' }, App.fmtDate(nextLive.at) + ' · ' + new Date(nextLive.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + nextLive.platform)), h('div', { class: 'cd-wrap' }, h('small', { class: 'muted' }, t('startsIn')), U.countdown(nextLive.at)), h('a', { class: 'btn primary', href: '#/live' }, t('join'))));
 
     // new lectures
-    var newest = lecs.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 3);
-    root.appendChild(U.head(t('newLectures'), '#/lectures'));
-    root.appendChild(h('div', { class: 'grid3' }, newest.map(U.lectureCard)));
+    var newest = lecs.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).slice(0, 8);
+    var shelf = h('div', { class: 'shelf', tabindex: '0' }, newest.map(U.lectureCard));
+    function nudge(d) { shelf.scrollBy({ left: d * Math.max(260, shelf.clientWidth * 0.8), behavior: 'smooth' }); }
+    root.appendChild(h('div', { class: 'sec-head' }, h('h2', null, t('newLectures')), h('div', { class: 'row' },
+      h('button', { class: 'shelf-btn prev', type: 'button', 'aria-label': t('back'), onclick: function () { nudge(-1); } }, icon('chevr', 18)),
+      h('button', { class: 'shelf-btn', type: 'button', 'aria-label': t('next'), onclick: function () { nudge(1); } }, icon('chevr', 18)),
+      h('a', { class: 'link', href: '#/lectures' }, t('seeAll'), icon('chevr', 16)))));
+    root.appendChild(shelf);
 
     // featured series
     var ser = App.db.series.filter(function (x) { return U.seriesProgress(x).total; }).slice(0, 4);
