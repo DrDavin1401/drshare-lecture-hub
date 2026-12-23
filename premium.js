@@ -28,7 +28,8 @@
   /* hashes the app will accept: published file + codes made in this browser's Admin */
   App.knownCodes = function () {
     return (window.ACCESS_CODES || []).map(function (c) { return { h: c.h, scope: c.s, exp: c.e || '', d: c.d || 0 }; })
-      .concat((App.db.codes || []).map(function (c) { return { h: c.hash, scope: c.scope, exp: c.exp || '', d: c.days || 0 }; }));
+      .concat((App.db.codes || []).map(function (c) { return { h: c.hash, scope: c.scope, exp: c.exp || '', d: c.days || 0 }; }))
+      .concat(App.memberKnown ? App.memberKnown() : []);   /* student accounts (accounts.js) */
   };
   function expired(exp) { return exp && new Date(exp + 'T23:59:59').getTime() < Date.now(); }
 
@@ -39,7 +40,7 @@
   };
   function activeUnlocks() {
     var known = {}; App.knownCodes().forEach(function (c) { known[c.h] = c; });
-    return App.user.unlocks.filter(function (u) { return known[u.h] && !expired(u.exp || known[u.h].exp); });   // revoked or expired codes stop working
+    return App.user.unlocks.filter(function (u) { return known[u.h] && !u.off && !expired(u.exp || known[u.h].exp); });   // revoked or expired codes stop working
   }
   function hasScope(scopes) {
     if (App.isAdmin() && !App.lockPreview()) return true;
@@ -86,7 +87,8 @@
           h('button', { class: 'btn ghost', type: 'button', onclick: function () { App.copy(buy); } }, icon('copy', 16), t('copyMessage')))),
       h('h4', null, t('enterCode')),
       h('div', { class: 'row wrap' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: go }, icon('check', 18), t('unlock'))),
-      msg, h('p', { class: 'muted small' }, t('payNote')));
+      msg, h('p', { class: 'muted small' }, t('payNote')),
+      h('p', { class: 'muted small' }, t('haveAccount') + ' ', h('a', { href: '#/signin' }, t('signIn'))));
   };
 
   /* ---------- locked lecture page (no video, key points, slides or infographic are rendered) ---------- */
@@ -111,9 +113,10 @@
     function go() { var r = App.redeem(inp.value); if (!r.ok) { msg.textContent = r.msg; return; } App.toast(t('unlocked'), 'ok'); App.render(); }
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     var known = {}; App.knownCodes().forEach(function (c) { known[c.h] = c; });
-    return h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h3', null, t('premiumAccess')), h('a', { class: 'link', href: '#/unlock' }, t('howToBuy'), icon('chevr', 16))),
+    var acct = App.memberCard ? App.memberCard() : null;
+    return h('div', null, acct, h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h3', null, t('premiumAccess')), h('a', { class: 'link', href: '#/unlock' }, t('howToBuy'), icon('chevr', 16))),
       h('div', { class: 'row wrap' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: go }, t('unlock'))), msg,
-      list.length ? h('ul', { class: 'plain' }, list.map(function (u) { var k = known[u.h]; return h('li', null, icon('check', 14), ' ', App.scopeLabel(u.scope), (u.exp || (k && k.exp)) ? h('small', { class: 'muted' }, ' · ' + t('expires') + ' ' + App.fmtDate(u.exp || k.exp)) : null); })) : h('p', { class: 'muted small' }, t('noUnlocks')));
+      list.length ? h('ul', { class: 'plain' }, list.map(function (u) { var k = known[u.h]; return h('li', null, icon('check', 14), ' ', App.scopeLabel(u.scope), (u.exp || (k && k.exp)) ? h('small', { class: 'muted' }, ' · ' + t('expires') + ' ' + App.fmtDate(u.exp || k.exp)) : null); })) : h('p', { class: 'muted small' }, t('noUnlocks'))));
   };
 
   /* ---------- #/unlock : buy + enter code + catalogue ---------- */

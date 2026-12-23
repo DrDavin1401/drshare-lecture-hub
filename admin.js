@@ -574,14 +574,14 @@
     return box;
   }
 
-  var TABS = [['dash', 'Dashboard'], ['lectures', 'Lectures'], ['series', 'Series'], ['quizzes', 'Quizzes'], ['questions', 'Questions'], ['cards', 'Flashcards'], ['live', 'Live'], ['resources', 'Resources'], ['files', 'Files'], ['aitools', 'AI tools'], ['prompts', 'Prompts'], ['registrations', 'Registrations'], ['plans', 'Plans'], ['premium', 'Premium'], ['faq', 'FAQ'], ['inbox', 'Inbox'], ['guide', 'Guidelines'], ['settings', 'Settings'], ['data', 'Data'], ['setup', 'Setup']];
+  var TABS = [['dash', 'Dashboard'], ['lectures', 'Lectures'], ['series', 'Series'], ['quizzes', 'Quizzes'], ['questions', 'Questions'], ['cards', 'Flashcards'], ['live', 'Live'], ['resources', 'Resources'], ['files', 'Files'], ['aitools', 'AI tools'], ['prompts', 'Prompts'], ['registrations', 'Registrations'], ['accounts', 'Accounts'], ['plans', 'Plans'], ['premium', 'Premium'], ['faq', 'FAQ'], ['inbox', 'Inbox'], ['guide', 'Guidelines'], ['settings', 'Settings'], ['data', 'Data'], ['setup', 'Setup']];
   App.route(/^\/admin(?:\/(\w+))?$/, function (m) {
     if (!App.isAdmin()) return gate();
     var tab = m[1] || 'dash', root = h('div', { class: 'page' }), body = h('div');
     function rerender() { var y = window.scrollY; draw(); window.scrollTo(0, y); }
     function draw() {
       var content;
-      if (tab === 'dash') content = dash(rerender); else if (tab === 'premium') content = premiumPanel(rerender); else if (tab === 'files') content = filesPanel(rerender); else if (tab === 'registrations') content = regPanel(rerender); else if (tab === 'inbox') content = inbox(rerender); else if (tab === 'settings') content = settings(); else if (tab === 'guide') content = guidelines(rerender); else if (tab === 'data') content = dataPanel(rerender); else if (tab === 'setup') content = setup(); else if (SCHEMAS[tab]) content = listPanel(tab, rerender); else content = dash();
+      if (tab === 'dash') content = dash(rerender); else if (tab === 'premium') content = premiumPanel(rerender); else if (tab === 'files') content = filesPanel(rerender); else if (tab === 'registrations') content = regPanel(rerender); else if (tab === 'accounts') content = App.accountsPanel(rerender); else if (tab === 'inbox') content = inbox(rerender); else if (tab === 'settings') content = settings(); else if (tab === 'guide') content = guidelines(rerender); else if (tab === 'data') content = dataPanel(rerender); else if (tab === 'setup') content = setup(); else if (SCHEMAS[tab]) content = listPanel(tab, rerender); else content = dash();
       body.replaceChildren(content);
     }
     root.appendChild(h('div', { class: 'row between' }, h('h1', null, t('admin')), h('button', { class: 'btn ghost', onclick: function () { sessionStorage.removeItem('dls_admin'); App.buildShell(); App.go('/home'); } }, icon('lock', 16), t('signOut'))));

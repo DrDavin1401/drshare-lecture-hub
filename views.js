@@ -77,10 +77,11 @@
     return h('div', { class: 'avatar', style: { width: size + 'px', height: size + 'px' } },
       h('img', { src: src, alt: s.hostName, onerror: function () { this.replaceWith(icon('lungs', Math.round(size * 0.5))); } }));
   };
-  U.orgBadge = function () {
-    var s = App.db.settings, name = s.orgName === undefined ? 'Cambodian Pulmonology Association' : s.orgName, src = s.orgLogo || 'media/cpa-logo.png';
-    if (!name) return null;
-    return h('div', { class: 'org-badge' }, h('img', { src: src, alt: name, width: 44, height: 44, onerror: function () { this.style.display = 'none'; } }), h('span', null, name));
+  /* the host's own Dr.Share logo (same mark as the header), shown under the name on Home and About */
+  U.logoBadge = function () {
+    var s = App.db.settings, name = s.channel || 'Dr.Share', dot = name.indexOf('.');
+    return h('div', { class: 'logo-badge' }, h('img', { src: 'icons/icon-192.png', alt: '', width: 44, height: 44 }),
+      h('span', { class: 'wm' }, dot > 0 ? [name.slice(0, dot + 1), h('b', null, name.slice(dot + 1)), h('i', null, '.')] : name));
   };
   U.dailyQuestion = function () {
     var qs = App.db.questions; if (!qs.length) return null;
@@ -105,7 +106,7 @@
           h('a', { class: 'btn accent lg', href: '#/lectures' }, icon('play', 18), t('startLearning')),
           h('a', { class: 'btn ghost-light lg', href: '#/live' }, icon('radio', 18), t('joinLive')))),
       h('div', { class: 'hero-host' }, U.avatar(120),
-        h('div', { class: 'nameplate' }, h('strong', null, s.hostName), h('span', null, t('hostRole')), U.orgBadge()))));
+        h('div', { class: 'nameplate' }, h('strong', null, s.hostName), h('span', null, t('hostRole')), U.logoBadge()))));
 
     // continue + daily question
     var cont = null, last = lecs.filter(function (l) { return l.id === App.user.lastLecture; })[0];
@@ -444,7 +445,7 @@
   /* ---------- ABOUT ---------- */
   App.route(/^\/about$/, function () {
     var s = App.db.settings, root = h('div', { class: 'page narrow' });
-    root.appendChild(h('div', { class: 'card about-hero' }, U.avatar(140), h('div', null, h('h1', null, s.hostName), h('p', { class: 'lead2' }, t('hostRole')), h('p', { class: 'muted' }, icon('hosp', 16), ' ', s.hospital), U.orgBadge())));
+    root.appendChild(h('div', { class: 'card about-hero' }, U.avatar(140), h('div', null, h('h1', null, s.hostName), h('p', { class: 'lead2' }, t('hostRole')), h('p', { class: 'muted' }, icon('hosp', 16), ' ', s.hospital), U.logoBadge())));
     root.appendChild(h('div', { class: 'card' }, h('h2', null, t('biography')), h('p', null, s.bio)));
     root.appendChild(h('div', { class: 'card' }, h('h2', null, t('lectures')), h('div', { class: 'chips' }, Object.keys(window.TOPICS).filter(function (k) { return App.db.series.some(function (x) { return x.topic === k; }); }).map(function (k) { return h('a', { class: 'chip', href: '#/lectures?topic=' + k }, App.topicName(k)); }))));
     var links = [['facebook', 'Facebook'], ['telegram', 'Telegram'], ['youtube', 'YouTube']].filter(function (x) { return s[x[0]]; });

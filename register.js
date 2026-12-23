@@ -19,7 +19,8 @@
     var msg = h('p', { class: 'bad small', role: 'alert' }), inp = h('input', { type: 'text', placeholder: 'XXXX-XXXX-XXXX', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': t('accessCode') });
     function go() { var r = App.redeem(inp.value); if (!r.ok) { msg.textContent = r.msg; return; } App.toast(t('unlocked'), 'ok'); App.go('/me'); }
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-    return h('section', { class: 'card unlock' }, h('h2', null, t('haveCode')), h('div', { class: 'row wrap' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: go }, icon('check', 18), t('unlock'))), msg);
+    return h('section', { class: 'card unlock' }, h('h2', null, t('haveCode')), h('div', { class: 'row wrap' }, inp, h('button', { class: 'btn primary', type: 'button', onclick: go }, icon('check', 18), t('unlock'))), msg,
+      h('p', { class: 'muted small' }, t('haveAccount') + ' ', h('a', { href: '#/signin' }, t('signIn'))));
   }
 
   App.route(/^\/register$/, function (m, q) {

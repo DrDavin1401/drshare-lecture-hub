@@ -14,7 +14,7 @@
   var clone = App.clone = function (o) { return JSON.parse(JSON.stringify(o)); };
 
   App.db = LS.get('dls_db', null) || clone(window.SEED);
-  ['settings', 'series', 'lectures', 'questions', 'cases', 'cards', 'live', 'resources', 'faq', 'inbox', 'codes', 'premium', 'aitools', 'prompts', 'quizzes', 'plans', 'registrations'].forEach(function (k) {
+  ['settings', 'series', 'lectures', 'questions', 'cases', 'cards', 'live', 'resources', 'faq', 'inbox', 'codes', 'premium', 'aitools', 'prompts', 'quizzes', 'plans', 'registrations', 'members', 'membersRemoved'].forEach(function (k) {
     if (App.db[k] == null) App.db[k] = clone(window.SEED[k]);
   });
   if (App.db.premium && App.db.premium.methods === undefined) App.db.premium.methods = window.SEED.premium.methods;
