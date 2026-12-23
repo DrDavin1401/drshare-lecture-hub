@@ -14,6 +14,7 @@
     { id: 'asthma', icon: 'wind', name: L('Asthma stepwise helper', 'ជំនួយការព្យាបាលហឺតជាជំហាន', 'Aide au traitement de l\'asthme par paliers'), desc: L('Step up / down with GINA Track 1 and Track 2.'), guide: 'asthma' },
     { id: 'inhaler', icon: 'wind', name: L('Inhaler device guide', 'មគ្គុទ្ទេសក៍ឧបករណ៍ស្រូប', 'Guide des dispositifs d\'inhalation'), desc: L('Choose a device and learn the steps and common mistakes.'), guide: null },
     { id: 'oxygen', icon: 'gauge', name: L('Oxygen therapy quick card', 'កាតអុកស៊ីសែនរហ័ស', 'Fiche rapide oxygénothérapie'), desc: L('Devices, flow, estimated FiO₂ and SpO₂ targets.'), guide: 'oxygen' },
+    { id: 'chestx', icon: 'image', name: L('Chest X-ray 3D', 'X-ray ទ្រូង 3D', 'Radiographie du thorax 3D'), desc: L('Turn a 3D chest and see the simulated chest X-ray from any side. Nine cases and a quiz.', 'បង្វិលទ្រូង 3D ហើយមើល X-ray ទ្រូងក្លែងធ្វើពីគ្រប់ជ្រុង។ ៩ ករណី និងតេស្ត។', 'Tournez un thorax en 3D et voyez la radiographie simulée sous tous les angles. Neuf cas et un quiz.'), guide: null },
     { id: 'pack', icon: 'scale', name: L('Pack-years & BMI', 'កញ្ចប់-ឆ្នាំ និង BMI', 'Paquets-années et IMC'), desc: L('Smoking exposure and body-mass index.'), guide: null }
   ];
   App.toolList = function () { return TOOLS; };
@@ -62,6 +63,7 @@
   var BUILD = {};
 
   /* ---------- 1 · GOLD ---------- */
+  BUILD.chestx = function () { return App.chestXrayPage ? App.chestXrayPage() : h('div', { class: 'card muted center' }, 'Chest X-ray 3D could not load.'); };
   BUILD.gold = function (tool) {
     var mm = sel([['', '—'], ['0', '0'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], ''), caat = ni('e.g. 14', '1'), mod = ni('0', '1', 0), sev = ni('0', '1', 0), eos = ni('e.g. 340', '1');
     var out = resultCard(), text = '';
