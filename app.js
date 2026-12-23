@@ -28,7 +28,7 @@
     var view = document.getElementById('view') || h('main', { id: 'view', tabindex: '-1' });
     var q = h('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search') });
     var header = h('header', { class: 'topbar' },
-      h('a', { class: 'brand', href: '#/home' }, h('img', { class: 'logo-img', src: 'icons/icon-192.png', alt: '', width: 36, height: 36 }), h('span', { class: 'name' }, s.appName)),
+      h('a', { class: 'brand', href: '#/home' }, h('span', { class: 'logo-chip' }, h('img', { src: 'media/logo.png', alt: '', width: 60, height: 40 })), h('span', { class: 'name' }, s.appName)),
       h('form', { class: 'searchbox', role: 'search', onsubmit: function (e) { e.preventDefault(); App.go('/search?q=' + encodeURIComponent(q.value.trim())); } }, icon('search', 18), q),
       h('span', { class: 'spacer' }),
       h('div', { class: 'top-actions' },

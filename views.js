@@ -77,10 +77,10 @@
     return h('div', { class: 'avatar', style: { width: size + 'px', height: size + 'px' } },
       h('img', { src: src, alt: s.hostName, onerror: function () { this.replaceWith(icon('lungs', Math.round(size * 0.5))); } }));
   };
-  /* the host's own Dr.Share logo (same mark as the header), shown under the name on Home and About */
+  /* the host's own Dr.Share logo (the Lecture Hub logo: lungs, graduation cap and open book), shown under the name on Home and About */
   U.logoBadge = function () {
     var s = App.db.settings, name = s.channel || 'Dr.Share', dot = name.indexOf('.');
-    return h('div', { class: 'logo-badge' }, h('img', { src: 'icons/icon-192.png', alt: '', width: 44, height: 44 }),
+    return h('div', { class: 'logo-badge' }, h('span', { class: 'logo-chip big' }, h('img', { src: 'media/logo.png', alt: '', width: 66, height: 44 })),
       h('span', { class: 'wm' }, dot > 0 ? [name.slice(0, dot + 1), h('b', null, name.slice(dot + 1)), h('i', null, '.')] : name));
   };
   U.dailyQuestion = function () {

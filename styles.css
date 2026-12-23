@@ -265,7 +265,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Dr.Share logo badge under the host name (Home hero + About) */
 .nameplate { min-width: 0; }
 .logo-badge { box-sizing: border-box; width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 5px 16px 5px 5px; border-radius: 999px; background: #0B1F3A; border: 1px solid rgba(255,255,255,.18); color: #fff; }
-.logo-badge img { width: 44px; height: 44px; border-radius: 11px; flex: none; }
+.logo-badge img { flex: none; }
 .logo-badge .wm { font-weight: 800; font-size: 1.2rem; letter-spacing: .2px; white-space: nowrap; } .logo-badge .wm b { color: #2DD4BF; } .logo-badge .wm i { color: #F97316; font-style: normal; }
 .about-hero .avatar img, .hero-host .avatar img { object-position: center 20%; }
 /* hide the app name in the header on phones: logo + language + theme did not fit in 375-420 px and made the page scroll sideways */
@@ -301,3 +301,9 @@ h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
 .xr-page .xr-fig figcaption { margin-top: 8px; } .xr-page .xr-fig figcaption p { margin: 6px 0; }
 .xr-page .tag.ok { border-color: var(--good); color: var(--good); }
 .xr-page a { color: var(--primary); }
+
+/* ---------- Lecture Hub logo (lungs + cap + book) on a white chip so the navy parts show on the dark header ---------- */
+.logo-chip { display: inline-flex; align-items: center; justify-content: center; flex: none; background: #fff; border-radius: 10px; padding: 2px 6px; height: 46px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+.logo-chip img { display: block; height: 40px; width: auto; }
+.logo-chip.big { height: 48px; border-radius: 12px; padding: 2px 8px; } .logo-chip.big img { height: 42px; }
+.logo-badge .logo-chip { box-shadow: none; }
