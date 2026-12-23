@@ -8,6 +8,10 @@
   var App = window.App, h = App.h, t = App.t, icon = App.icon;
 
   function planName(p) { return App.loc(p, 'name'); }
+  /* a plan with no real price yet (empty, '[set price]' or 'Ask for price') shows 'Ask for price' in the chosen language */
+  function noPrice(p) { var x = String(p.price || '').trim().toLowerCase(); return !x || x === '[set price]' || x === 'ask for price'; }
+  function priceShow(p) { return noPrice(p) ? t('askPrice') : p.price; }
+  function priceMsg(p) { return noPrice(p) ? 'ask for price' : p.price; }
   function duration(p) { return p.days ? t('validFor') + ' ' + p.days + ' ' + t('days') + ' ' + t('fromFirstUse') : t('lifetime'); }
   App.planName = planName; App.planDuration = duration;
 
@@ -28,10 +32,10 @@
     var sel = q.plan && plans.some(function (p) { return p.id === q.plan; }) ? q.plan : plans[0].id, priceEl = h('b', { class: 'price' }, '');
     var radios = plans.map(function (p) {
       return h('label', { class: 'radio-card plan-card' }, h('input', { type: 'radio', name: 'plan', value: p.id, checked: p.id === sel, onchange: function () { sel = p.id; refresh(); } }),
-        h('span', { class: 'grow' }, h('b', null, planName(p)), h('br'), h('small', { class: 'muted' }, duration(p) + ' · ' + App.scopeLabel(p.scope))), h('span', { class: 'price' }, p.price || ''));
+        h('span', { class: 'grow' }, h('b', null, planName(p)), h('br'), h('small', { class: 'muted' }, duration(p) + ' · ' + App.scopeLabel(p.scope))), h('span', { class: 'price' }, priceShow(p)));
     });
     function cur() { return plans.filter(function (p) { return p.id === sel; })[0]; }
-    function refresh() { priceEl.textContent = cur().price || ''; }
+    function refresh() { priceEl.textContent = priceShow(cur()); }
 
     var name = h('input', { type: 'text', value: App.user.name || '', autocomplete: 'name', 'aria-label': t('yourName') }), contact = h('input', { type: 'text', autocomplete: 'tel', placeholder: '@telegram / 012 345 678', 'aria-label': t('contactField') }), email = h('input', { type: 'text', autocomplete: 'email', 'aria-label': t('emailOptional') });
     var methods = (P.methods || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -58,9 +62,9 @@
       var p = cur(), nm = name.value.trim(), ct = contact.value.trim();
       if (!nm || !ct) { App.toast(t('fillRequired'), 'bad'); return; }
       var id = 'REG-' + App.makeCode().replace(/-/g, '').slice(0, 6);
-      var msg = ['Registration request ' + id, 'Plan: ' + p.name_en + ' [' + p.id + '] (' + (p.price || '') + ')', 'Name: ' + nm, 'Contact: ' + ct, 'Email: ' + (email.value.trim() || '-'), 'Payment method: ' + method.value, 'Payment reference: ' + (ref.value.trim() || '(receipt attached)'), 'App: ' + location.origin + location.pathname].join('\n');
+      var msg = ['Registration request ' + id, 'Plan: ' + p.name_en + ' [' + p.id + '] (' + priceMsg(p) + ')', 'Name: ' + nm, 'Contact: ' + ct, 'Email: ' + (email.value.trim() || '-'), 'Payment method: ' + method.value, 'Payment reference: ' + (ref.value.trim() || '(receipt attached)'), 'App: ' + location.origin + location.pathname].join('\n');
       if (!App.user.name) App.user.name = nm;
-      App.user.requests.push({ id: id, plan: p.id, planName: p.name_en, price: p.price || '', name: nm, contact: ct, date: new Date().toISOString(), msg: msg }); App.saveUser();
+      App.user.requests.push({ id: id, plan: p.id, planName: p.name_en, price: priceMsg(p), name: nm, contact: ct, date: new Date().toISOString(), msg: msg }); App.saveUser();
       App.toast(t('requestSaved'), 'ok'); showResult(id, msg, p);
     }
     function showResult(id, msg, p) {
