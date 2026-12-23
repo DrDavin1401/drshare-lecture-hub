@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B1F3A",
-  "theme_color": "#0B1F3A",
+  "theme_color": "#0A4FC4",
   "lang": "en",
   "categories": ["education", "medical"],
   "icons": [

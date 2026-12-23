@@ -101,6 +101,7 @@
       h('div', { class: 'hero-text' },
         h('p', { class: 'eyebrow' }, s.channel, ' · ', t('hostRole')),
         h('h1', null, s.appName),
+        App.bookName() ? h('p', { class: 'hero-book' }, icon('book', 16), h('span', null, App.bookName())) : null,
         h('p', { class: 'lead' }, s.tagline),
         h('div', { class: 'row wrap' },
           h('a', { class: 'btn accent lg', href: '#/lectures' }, icon('play', 18), t('startLearning')),

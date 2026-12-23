@@ -37,11 +37,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- shell ---------- */
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 8px; }
-.topbar { position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 60px; }
+.topbar { position: sticky; top: 0; z-index: 30; background: linear-gradient(90deg, #0A4FC4 0%, #1670E0 100%); color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
 .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: #0F766E; display: grid; place-items: center; color: #fff; }
 .brand .logo-img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
-.brand span.name { overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+.brand .names { display: flex; flex-direction: column; justify-content: center; min-width: 0; max-width: 42vw; line-height: 1.15; }
+.brand .names .name { overflow: hidden; text-overflow: ellipsis; }
+.brand .names .book { display: flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600; color: #D6EAFF; min-width: 0; } .brand .names .book span { overflow: hidden; text-overflow: ellipsis; } .brand .names .book svg { flex: none; }
 .searchbox { flex: 1; max-width: 460px; margin-left: 12px; position: relative; display: none; }
 .searchbox input { width: 100%; height: 40px; border-radius: 12px; border: 1px solid #27466B; background: #112B4A; color: #fff; padding: 0 14px 0 38px; }
 .searchbox input::placeholder { color: #A9BBD0; } .searchbox .ic { position: absolute; left: 12px; top: 10px; color: #A9BBD0; }
@@ -269,7 +271,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .logo-badge .wm { font-weight: 800; font-size: 1.2rem; letter-spacing: .2px; white-space: nowrap; } .logo-badge .wm b { color: #2DD4BF; } .logo-badge .wm i { color: #F97316; font-style: normal; }
 .about-hero .avatar img, .hero-host .avatar img { object-position: center 20%; }
 /* hide the app name in the header on phones: logo + language + theme did not fit in 375-420 px and made the page scroll sideways */
-@media (max-width: 460px) { .brand span.name { display: none; } }
+@media (max-width: 460px) { .brand .names { display: none; } }
 
 /* Lora for titles (Khmer falls through to Kh Ang TaPenh / Noto Sans Khmer, which Lora does not cover) */
 h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
@@ -307,3 +309,5 @@ h1, h2, h3, .nameplate strong, .lead2 { font-family: var(--font-head); }
 .logo-chip img { display: block; height: 40px; width: auto; }
 .logo-chip.big { height: 48px; border-radius: 12px; padding: 2px 8px; } .logo-chip.big img { height: 42px; }
 .logo-badge .logo-chip { box-shadow: none; }
+.hero-book { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 3px 13px 3px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); font-weight: 600; font-size: .98rem; color: #fff; }
+.hero-book svg { flex: none; }

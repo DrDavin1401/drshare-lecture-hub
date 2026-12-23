@@ -13,7 +13,7 @@
     var u = App.user, th = u.theme === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : u.theme;
     document.documentElement.lang = App.lang();
     document.documentElement.setAttribute('data-theme', th);
-    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', th === 'dark' ? '#07121F' : '#0B1F3A');
+    var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', th === 'dark' ? '#0A3F9E' : '#0A4FC4');
   };
 
   // language picker (English / Khmer / French), used in the header and on the Me page
@@ -23,12 +23,15 @@
     } }, App.LANGS.map(function (x) { return h('option', { value: x[0] }, x[1]); })));
   };
 
+  /* the name of the book / course / topic shown under the app name (Admin > Settings). Empty = hidden. */
+  App.bookName = function () { var v = App.db.settings.bookName; return (v === undefined ? 'Pulmonology Lecture Book' : String(v)).trim(); };
+
   App.buildShell = function () {
     var s = App.db.settings, u = App.user, app = document.getElementById('app');
     var view = document.getElementById('view') || h('main', { id: 'view', tabindex: '-1' });
     var q = h('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search') });
     var header = h('header', { class: 'topbar' },
-      h('a', { class: 'brand', href: '#/home' }, h('span', { class: 'logo-chip' }, h('img', { src: 'media/logo.png', alt: '', width: 60, height: 40 })), h('span', { class: 'name' }, s.appName)),
+      h('a', { class: 'brand', href: '#/home' }, h('span', { class: 'logo-chip' }, h('img', { src: 'media/logo.png', alt: '', width: 60, height: 40 })), h('span', { class: 'names' }, h('span', { class: 'name' }, s.appName), App.bookName() ? h('small', { class: 'book' }, icon('book', 13), h('span', null, App.bookName())) : null)),
       h('form', { class: 'searchbox', role: 'search', onsubmit: function (e) { e.preventDefault(); App.go('/search?q=' + encodeURIComponent(q.value.trim())); } }, icon('search', 18), q),
       h('span', { class: 'spacer' }),
       h('div', { class: 'top-actions' },

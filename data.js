@@ -236,6 +236,7 @@ window.SEED = {
   version: 5,
   settings: {
     appName: "Dr.Share Lecture Hub",
+    bookName: "Pulmonology Lecture Book",
     tagline: "Learn Pulmonology. Practise Smarter.",
     hostName: "Dr. KHOEURN Davin",
     hostRole: "Pulmonologist",
